@@ -45,6 +45,9 @@ retry python3 -m pip install --retries 3 --timeout 60 beautifulsoup4
 #fix file permissions after running apt so audit passes properly
 find /var/log -perm /137 ! -name '*[bw]tmp' ! -name '*lastlog' -type f -exec chmod 640 '{}' \;
 
+#fix file owner permissions
+RUN chown -R root:root /usr/lib/dbus-1.0/
+
 # Run audit and put html results into audit.html file
 echo "running audit"
 usg audit --tailoring-file $TAILORINGFILE --html-file $PWD/audit/$IMAGENAME-audit.html --results-file $PWD/audit/$IMAGENAME-audit.xml

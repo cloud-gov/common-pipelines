@@ -46,7 +46,7 @@ retry python3 -m pip install --retries 3 --timeout 60 beautifulsoup4
 find /var/log -perm /137 ! -name '*[bw]tmp' ! -name '*lastlog' -type f -exec chmod 640 '{}' \;
 
 #fix file owner permissions
-RUN chown -R root:root /usr/lib/dbus-1.0/
+chown -R root:root /usr/lib/dbus-1.0/
 
 # Run audit and put html results into audit.html file
 echo "running audit"

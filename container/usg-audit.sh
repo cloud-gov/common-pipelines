@@ -28,7 +28,7 @@ EOF
 
 apt-get -qq update
 apt-get -y -qq upgrade
-apt-get -y -qq install \
+apt-get -y -qq install --no-install-recommends \
   ubuntu-advantage-tools \
   ca-certificates \
   python3-pip
@@ -36,7 +36,7 @@ apt-get -y -qq install \
 echo "UA attaching"
 ua attach --attach-config ua-attach-config.yaml || true
 
-apt-get -y -qq install usg
+apt-get -y -qq install --no-install-recommends usg
 
 echo "installing bs4"
 # Install the python library BeautifulSoup to parse html

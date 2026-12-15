@@ -5,7 +5,7 @@ src-source:
   uri: https://github.com/cloudfoundry/cloud-service-broker
   # From https://semver.org/#is-there-a-suggested-regular-expression-regex-to-check-a-semver-string.
   # Modified to start with `^v?` instead of `^`.
-  tag_regex: ^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$
+  tag_regex: ^v\d+\.\d+\.\d+$
   # Since src is a repo outside the cloud-gov org, don't verify commits.
 src-trigger: true
 dockerfile-path: ["container/dockerfiles/cloud-service-broker/Dockerfile"]

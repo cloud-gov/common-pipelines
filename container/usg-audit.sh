@@ -47,7 +47,7 @@ find /var/log -perm /137 ! -name '*[bw]tmp' ! -name '*lastlog' -type f -exec chm
 
 #fix file owner permissions
 if [ -d "/usr/lib/dbus-1.0" ]; then
-  echo "updating dbus file owner permissions"
+  echo "updating dbus file owner"
   chown -R root:root /usr/lib/dbus-1.0/
 else
   echo "skipping dbus file owner changes; directory does not exist"
